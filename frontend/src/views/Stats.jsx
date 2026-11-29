@@ -29,7 +29,7 @@ import { offeredMonth, monthLabel } from '../lib/month-story.js'
 import { streakInfo } from '../lib/streak.js'
 import { reportSheet } from '../components/ReportSheet.jsx'
 import { muscleTargetsSheet } from '../components/WeeklySets.jsx'
-import { TARGET_MUSCLES, targetOf, statusOf } from '../lib/muscle-targets.js'
+import { TARGET_MUSCLES, targetOf, statusOf, pctOfTarget } from '../lib/muscle-targets.js'
 import { BarRow, StackBar, ChartLegend } from '../components/StatBars.jsx'
 import { StrengthLevelsCard } from '../components/StrengthLevel.jsx'
 import BodyMap, { BodyMapLegend } from '../components/BodyMap.jsx'
@@ -276,14 +276,17 @@ function MusclesCard({ S, planFocus = false }) {
   const barRow = r => {
     const name = t(MUSCLE_NAME[r.m])
     const status = r.range ? statusOf(r.v, r.range) : null
+    const pct = r.range ? pctOfTarget(r.v, r.range) : null
     const label = [name + ': ' + t('{0} sets', fmtNum(r.v))]
-    if (r.range) label.push(t('Target range') + ' ' + r.range[0] + '–' + r.range[1], SET_STATUS[status]())
+    if (r.range) label.push(t('{0}% of target', pct), t('Target range') + ' ' + r.range[0] + '–' + r.range[1], SET_STATUS[status]())
     if (r.plan != null) label.push(t('Planned') + ' ' + t('{0} sets', fmtNum(r.plan)))
     return <BarRow key={r.m} data-muscle-volume={r.m} className={sel === r.m ? 'on' : ''}
       label={name} tone={status || 'neutral'} fill={r.v / top}
       band={r.range ? [r.range[0] / top, r.range[1] / top] : null}
       tick={r.plan > 0 ? r.plan / top : null}
-      value={<><b>{fmtNum(r.v)}</b>{r.range && <span className="sbar-of"> / {r.range[0]}–{r.range[1]}</span>}</>}
+      value={r.range
+        ? <><b data-volume-pct>{pct}%</b><span className="sbar-of"> · {fmtNum(r.v)} / {r.range[0]}–{r.range[1]}</span></>
+        : <b>{fmtNum(r.v)}</b>}
       ariaLabel={label.join(', ')} />
   }
   const periodOpts = [{ value: 7, label: t('Week') }, { value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 0, label: t('All') }]

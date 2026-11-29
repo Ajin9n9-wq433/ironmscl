@@ -5864,4 +5864,6 @@ export default {
   "Preview on": "Xem trước trên",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "ngắn hơn",
+  // Chantier 1: weekly volume as a percent of the target
+  "{0}% of target": "{0}% of target",
 };

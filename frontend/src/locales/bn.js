@@ -5977,4 +5977,6 @@ export default {
   "Preview on": "প্রিভিউ দেখুন",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "একটু কম সময়",
+  // Chantier 1: weekly volume as a percent of the target
+  "{0}% of target": "{0}% of target",
 }

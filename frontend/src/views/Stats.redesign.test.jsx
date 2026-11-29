@@ -118,12 +118,13 @@ describe('Stats redesign: Muscles', () => {
     mount(small({ workouts: [done('2026-09-30', 'chest', 8), done('2026-09-30', 'biceps', 3), done('2026-09-30', 'forearm', 2)] }))
     expect(rows().map(r => r.dataset.muscleVolume)).toEqual(['chest', 'biceps', 'triceps', 'front-delts', 'side-delts'])
     const chest = rowOf('chest')
-    expect(chest.querySelector('.sbar-v').textContent).toBe('8 / 10–20')
+    expect(chest.querySelector('.sbar-v').textContent).toBe('53% · 8 / 10–20')
+    expect(chest.querySelector('[data-volume-pct]').textContent).toBe('53%')
     expect(chest.classList.contains('below')).toBe(true)
     expect(chest.querySelector('.sbar-band')).toBeTruthy()
     // the plan (12 chest sets a week) is a tick on this week's bar, and said in words
     expect(chest.querySelector('.sbar-tick')).toBeTruthy()
-    expect(chest.getAttribute('aria-label')).toBe('Chest: 8 sets, Target range 10–20, room for more, Planned 12 sets')
+    expect(chest.getAttribute('aria-label')).toBe('Chest: 8 sets, 53% of target, Target range 10–20, room for more, Planned 12 sets')
     click(muscles().querySelector('.weekly-volume-toggle'))
     expect(rows()).toHaveLength(TARGET_MUSCLES.length + 1)
     // a muscle without a range has no band
@@ -142,15 +143,15 @@ describe('Stats redesign: Muscles', () => {
     mount(small({ week: { 1: ['push'], 3: 'push' } }))
     click(btn(muscles(), 'Planned'))
     expect(muscles().querySelector('[data-weekly-volume-comparison]').dataset.mode).toBe('planned')
-    expect(rowOf('chest').querySelector('.sbar-v').textContent).toBe('24 / 10–20')
-    expect(rowOf('triceps').querySelector('.sbar-v').textContent).toBe('9.6 / 6–16')
+    expect(rowOf('chest').querySelector('.sbar-v').textContent.replace(/^\d+% · /, '')).toBe('24 / 10–20')
+    expect(rowOf('triceps').querySelector('.sbar-v').textContent.replace(/^\d+% · /, '')).toBe('9.6 / 6–16')
     expect(muscles().textContent).toContain('Planned sets per week, from your plan.')
     // no period and no week arrows: a plan is a week
     expect(pickerOptions(muscles(), 'Period')).toEqual([])
     act(() => root.unmount()); root = createRoot(host)
     mount(small({ week: {}, queue: { ids: ['push'], since: Date.now(), startsOn: '2026-01-01', label: 'R' } }))
     click(btn(muscles(), 'Planned'))
-    expect(rowOf('chest').querySelector('.sbar-v').textContent).toBe(`${loadOfWeeklyPlan(mocks.S).chest} / 10–20`)
+    expect(rowOf('chest').querySelector('.sbar-v').textContent.replace(/^\d+% · /, '')).toBe(`${loadOfWeeklyPlan(mocks.S).chest} / 10–20`)
   })
 
   it('says so when there is no plan', () => {
@@ -164,7 +165,7 @@ describe('Stats redesign: Muscles', () => {
     expect(pickerOptions(muscles(), 'Period')).toEqual(['Week', '30d', '90d', 'All'])
     pickFrom(muscles(), 'Period', '30d')
     expect(muscles().textContent).toContain('Average sets a week')
-    expect(rowOf('chest').querySelector('.sbar-v').textContent).toBe(`${Math.round(12 / (30 / 7) * 10) / 10} / 10–20`)
+    expect(rowOf('chest').querySelector('.sbar-v').textContent.replace(/^\d+% · /, '')).toBe(`${Math.round(12 / (30 / 7) * 10) / 10} / 10–20`)
     // the plan tick belongs to this week only
     expect(rowOf('chest').querySelector('.sbar-tick')).toBeNull()
   })
@@ -178,7 +179,7 @@ describe('Stats redesign: Muscles', () => {
     click(muscles().querySelector('button[aria-label="Previous week"]'))
     expect(cmp().dataset.week).toBe('2026-09-20')
     expect(mocks.maps.at(-1).load).toEqual({ quadriceps: 4 })
-    expect(rowOf('quadriceps').querySelector('.sbar-v').textContent).toBe('4 / 8–18')
+    expect(rowOf('quadriceps').querySelector('.sbar-v').textContent.replace(/^\d+% · /, '')).toBe('4 / 8–18')
     expect(next().disabled).toBe(false)
     click(muscles().querySelector('button[aria-label="Previous week"]'))
     expect(muscles().textContent).toContain('No workouts in this period yet.')

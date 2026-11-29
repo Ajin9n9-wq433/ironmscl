@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { weeklyMuscleSets, targetOf, statusOf, mostRoom, withTarget, DEFAULT_TARGETS } from './muscle-targets.js'
+import { weeklyMuscleSets, targetOf, statusOf, mostRoom, withTarget, pctOfTarget, DEFAULT_TARGETS } from './muscle-targets.js'
 
 const BENCH = '0025', SQUAT = '0043'
 const TODAY = '2026-10-28'   // a Wednesday
@@ -39,5 +39,26 @@ describe('weekly sets per muscle', () => {
     const rows = [{ slug: 'a', sets: 0, lo: 4, status: 'below' }, { slug: 'b', sets: 5, lo: 10, status: 'below' }, { slug: 'c', sets: 30, lo: 10, status: 'above' }]
     expect(mostRoom(rows).slug).toBe('a')
     expect(mostRoom([{ slug: 'c', status: 'in' }])).toBe(null)
+  })
+})
+
+describe('percent of target', () => {
+  test('100 % is the centre of the range', () => {
+    expect(pctOfTarget(15, [10, 20])).toBe(100)
+    expect(pctOfTarget(10, [10, 20])).toBe(67)
+    expect(pctOfTarget(20, [10, 20])).toBe(133)
+    expect(pctOfTarget(0, [10, 20])).toBe(0)
+  })
+  test('an empty range or a bad number is 0, never NaN', () => {
+    expect(pctOfTarget(5, [0, 0])).toBe(0)
+    expect(pctOfTarget(NaN, [10, 20])).toBe(0)
+    expect(pctOfTarget(undefined, [10, 20])).toBe(0)
+    expect(pctOfTarget(5, [NaN, NaN])).toBe(0)
+  })
+  test('the weekly rows carry it', () => {
+    const S = { weekStart: 1, workouts: [wk('2026-10-26', BENCH, 8)] }
+    const rows = Object.fromEntries(weeklyMuscleSets(S, TODAY).map(r => [r.slug, r]))
+    expect(rows.chest.pct).toBe(53)
+    expect(rows.calves.pct).toBe(0)
   })
 })

@@ -5898,4 +5898,6 @@ export default {
   "Preview on": "Vista previa en",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "un poco más corto",
+  // Chantier 1: weekly volume as a percent of the target
+  "{0}% of target": "{0}% of target",
 }

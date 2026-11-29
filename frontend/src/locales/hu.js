@@ -5901,4 +5901,6 @@ export default {
   "Preview on": "Előnézet itt",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "kicsit rövidebben",
+  // Chantier 1: weekly volume as a percent of the target
+  "{0}% of target": "{0}% of target",
 }

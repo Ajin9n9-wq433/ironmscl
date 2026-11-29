@@ -61,12 +61,23 @@ export function targetOf(S, slug) {
 /** 'below', 'in' or 'above' the range. */
 export const statusOf = (sets, [lo, hi]) => (sets < lo - 1e-9 ? 'below' : sets > hi + 1e-9 ? 'above' : 'in')
 
+/**
+ * How far along a muscle is, as a whole percent of its target range. 100 % is the centre of the
+ * range (a 10–20 range is 100 % at 15 sets), so the low end reads about 67 % and the high end
+ * about 133 %: "on target" is a band, not a line. A range of 0–0, or anything that is not a number,
+ * gives 0. Display only, nothing is decided from it.
+ */
+export const pctOfTarget = (sets, [lo, hi]) => {
+  const c = (Number(lo) + Number(hi)) / 2
+  return c > 0 ? Math.round(((Number(sets) || 0) / c) * 100) : 0
+}
+
 /** Sets rounded for the screen: whole, or one decimal when the supporting-muscle share leaves one. */
 export const roundSets = n => Math.round((Number(n) || 0) * 10) / 10
 
 /**
  * Every main muscle's working sets this week against its range:
- * [{ slug, name, sets, lo, hi, status }], in body order. `today` pins the week for tests.
+ * [{ slug, name, sets, lo, hi, pct, status }], in body order. `today` pins the week for tests.
  */
 export function weeklyMuscleSets(S, today = todayISO()) {
   const ws = weekStartOf(S)
@@ -76,7 +87,7 @@ export function weeklyMuscleSets(S, today = todayISO()) {
   return TARGET_MUSCLES.map(slug => {
     const [lo, hi] = targetOf(S, slug)
     const sets = roundSets(load[slug] || 0)
-    return { slug, name: MUSCLE_NAME[slug], sets, lo, hi, status: statusOf(sets, [lo, hi]) }
+    return { slug, name: MUSCLE_NAME[slug], sets, lo, hi, pct: pctOfTarget(sets, [lo, hi]), status: statusOf(sets, [lo, hi]) }
   })
 }
 
