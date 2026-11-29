@@ -5912,4 +5912,19 @@ export default {
   // Chantier 3: nervous system gauge
   "Nervous system": "Système nerveux",
   "Heavy sets close to failure on big lifts weigh on it for two or three days.": "Les séries lourdes proches de l’échec sur les gros mouvements pèsent dessus pendant deux ou trois jours.",
+  // Chantier 5: strength in equivalent kg
+  "Equivalent strength": "Force équivalente",
+  "{0} equivalent": "équivalent {0}",
+  "Your best lifts of the last 90 days, converted to one reference lift per muscle. A number to compare, not a weight to put on the bar.": "Tes meilleures charges des 90 derniers jours, converties en un mouvement de référence par muscle. Un chiffre pour comparer, pas une charge à mettre sur la barre.",
+  "Barbell row": "Rowing barre",
+  "Overhead press": "Développé militaire",
+  "Lateral raise": "Élévation latérale",
+  "Rear delt fly": "Oiseau (arrière d’épaule)",
+  "Barbell curl": "Curl barre",
+  "Close-grip bench press": "Développé couché prise serrée",
+  "Back squat": "Squat",
+  "Romanian deadlift": "Soulevé de terre roumain",
+  "Hip thrust": "Hip thrust",
+  "Standing calf raise": "Mollets debout",
+  "Cable crunch": "Crunch à la poulie",
 }

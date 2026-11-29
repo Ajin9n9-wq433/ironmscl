@@ -50,7 +50,7 @@ export function liftWeightOf(entry) {
   const ex = EXIDX[entry?.id] || entry || {}
   const name = String(ex.n || entry?.n || '').toLowerCase()
   const eq = String(ex.eq || '').toLowerCase()
-  const free = eq !== 'machine' && eq !== 'cable' && eq !== 'band' && eq !== 'leveraged' && eq !== 'sled machine'
+  const free = !/machine|cable|band|rope|assisted/.test(eq)
   if (BIG_LIFT.test(name)) return eq === 'barbell' ? 1 : free ? 0.6 : 0.4
   if (PRESS.test(name) || PULL.test(name) || ROW.test(name)) return free ? 0.8 : 0.5
   return Object.keys(musclesOf(ex)).length >= 3 ? 0.4 : 0.15

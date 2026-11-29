@@ -37,6 +37,7 @@ import { loadOfWeeklyPlan, loadOfWorkouts, muscleBalanceWindow, rankOf, MUSCLES,
 import { fatigueOf, strengthOf, STRENGTH_FLOOR, LB_TO_KG } from '../lib/recovery.js'
 import { strengthExerciseRowsForMuscle } from '../lib/strength-exercises.js'
 import { cnsFatigueOf } from '../lib/cns-fatigue.js'
+import { muscleStrengthKg, REFERENCE_LIFT, toUnit } from '../lib/muscle-strength.js'
 import { fatigueStateOf, fatigueRecoveryMs, fmtRecoveryIn, recoveryEtas, fmtRecoveryShort, fmtReadyAt } from '../lib/recovery-view.js'
 import { e1rmSeries, best1RM, formulaOf } from '../lib/onerm.js'
 import { currentDbLoad, workoutAs } from '../lib/dumbbells.js'
@@ -221,6 +222,7 @@ function MusclesCard({ S, planFocus = false }) {
   // Runs and matches (lib/activities.js) load the muscles they use, next to the workouts.
   const fatigue = useMemo(() => fatigueOf(workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now) }), [workouts, now, bodyweightKg, S.unit, S.activities, S.activityRecovery]) // eslint-disable-line react-hooks/exhaustive-deps
   const cns = useMemo(() => cnsFatigueOf(workouts, now, { bodyweightKg, unit: S.unit }), [workouts, now, bodyweightKg, S.unit])
+  const kgEq = useMemo(() => muscleStrengthKg(S, now, { bodyweightKg }), [S.workouts, S.unit, now, bodyweightKg]) // eslint-disable-line react-hooks/exhaustive-deps
   const strength = useMemo(() => strengthOf(workouts, now, { bodyweightKg, unit: S.unit }), [workouts, now, bodyweightKg, S.unit])
   const muscleExercises = useMemo(() => (sel ? strengthExerciseRowsForMuscle(S, now, sel) : []), [S, now, sel, lang])
   const lastTrained = useMemo(() => latestMuscleTraining(workouts), [workouts])
@@ -397,6 +399,20 @@ function MusclesCard({ S, planFocus = false }) {
             onClick={() => exerciseHistorySheet(row.id)} />
         ))}</div> : <div className="muted small">{t('No exercises with an estimated 1RM yet.')}</div>}
       </>}
+      {/* Strength in equivalent kg (lib/muscle-strength.js): one reference lift per muscle, a number
+          to compare with, never a weight to load. Beside the retained-strength index, not instead. */}
+      {(() => {
+        const rows = Object.keys(REFERENCE_LIFT).filter(m => kgEq[m] && (!sel || sel === m))
+          .sort((a, b) => kgEq[b].kg - kgEq[a].kg)
+        if (!rows.length) return null
+        return <div data-muscle-kg style={{ marginTop: 14 }}>
+          <h4 className="sec">{t('Equivalent strength')}</h4>
+          <div className="sbar-list">{rows.map(m => <BarRow key={m} data-muscle-kg-row={m} className="sbar-2l" fill={0}
+            label={<><span className="sbar-l1">{t(MUSCLE_NAME[m])}</span><span className="sbar-l2">{t('{0} equivalent', t(REFERENCE_LIFT[m]))}</span></>}
+            value={<b>{fmtNum(toUnit(kgEq[m].kg, S.unit))} {S.unit}</b>} />)}</div>
+          <div className="muted small" style={{ marginTop: 6 }}>{t('Your best lifts of the last 90 days, converted to one reference lift per muscle. A number to compare, not a weight to put on the bar.')}</div>
+        </div>
+      })()}
       {!sel && <div className="muted small" style={{ marginTop: 10 }}>{t('Tap a muscle to see its exercises.')}</div>}
       {/* Detrained muscles: the bar is retained strength, the value says how long ago the muscle
           was last trained, with its sets in the last 90 days when there are any. */}
