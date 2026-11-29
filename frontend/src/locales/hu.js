@@ -792,6 +792,7 @@ export default {
   'Your data syncs with your profile. Sign in anywhere and it’s there.': 'Az adataid szinkronizálódnak a profiloddal. Jelentkezz be bárhol, és ott lesznek.',
   'Guest data stays on this device, so export a backup now and then!': 'A vendégadatok ezen az eszközön maradnak, úgyhogy néha exportálj egy biztonsági mentést!',
   'free & open source (AGPL v3)': 'ingyenes & nyílt forráskódú (AGPL v3)',
+  'Based on openGym by Duarte Santos, AGPL-3.0': 'Based on openGym by Duarte Santos, AGPL-3.0',
   'Notifications': 'Értesítések',
   'Not supported in this browser.': 'Nem támogatott ebben a böngészőben.',
   'Push notifications': 'Push-értesítések',

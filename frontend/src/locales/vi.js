@@ -801,6 +801,7 @@ export default {
   'Your data syncs with your profile. Sign in anywhere and it’s there.': 'Dữ liệu được đồng bộ với hồ sơ của bạn. Đăng nhập ở bất kỳ đâu để xem lại dữ liệu.',
   'Guest data stays on this device, so export a backup now and then!': 'Dữ liệu khách chỉ lưu trên thiết bị này, vì vậy hãy thỉnh thoảng xuất bản sao lưu!',
   'free & open source (AGPL v3)': 'miễn phí & mã nguồn mở (AGPL v3)',
+  'Based on openGym by Duarte Santos, AGPL-3.0': 'Based on openGym by Duarte Santos, AGPL-3.0',
   'Notifications': 'Thông báo',
   'Not supported in this browser.': 'Không được hỗ trợ trên trình duyệt này.',
   'Push notifications': 'Thông báo đẩy',

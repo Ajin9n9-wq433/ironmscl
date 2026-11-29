@@ -802,6 +802,7 @@ export default {
   "Your data syncs with your profile. Sign in anywhere and it’s there.": "Jūsų duomenys sinchronizuojami su jūsų profilu. Prisijungę bet kur, rasite juos ten.",
   "Guest data stays on this device, so export a backup now and then!": "Svečio duomenys lieka šiame įrenginyje, todėl kartais eksportuokite atsarginę kopiją!",
   "free & open source (AGPL v3)": "nemokama ir atviro kodo (AGPL v3)",
+  "Based on openGym by Duarte Santos, AGPL-3.0": "Based on openGym by Duarte Santos, AGPL-3.0",
   "Notifications": "Pranešimai",
   "Not supported in this browser.": "Šioje naršyklėje nepalaikoma.",
   "Push notifications": "Tiesioginiai pranešimai",

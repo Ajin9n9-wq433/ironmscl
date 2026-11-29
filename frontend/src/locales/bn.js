@@ -822,6 +822,7 @@ export default {
   'Your data syncs with your profile. Sign in anywhere and it’s there.': 'আপনার ডেটা আপনার প্রোফাইলের সাথে সিঙ্ক হয়। যেকোনো জায়গায় সাইন ইন করলেই তা পাবেন।',
   'Guest data stays on this device, so export a backup now and then!': 'গেস্ট ডেটা এই ডিভাইসেই থাকে, তাই মাঝে মাঝে একটি ব্যাকআপ এক্সপোর্ট করুন!',
   'free & open source (AGPL v3)': 'ফ্রি ও ওপেন সোর্স (AGPL v3)',
+  'Based on openGym by Duarte Santos, AGPL-3.0': 'Based on openGym by Duarte Santos, AGPL-3.0',
   'Notifications': 'নোটিফিকেশন',
   'Not supported in this browser.': 'এই ব্রাউজারে সমর্থিত নয়।',
   'Push notifications': 'পুশ নোটিফিকেশন',

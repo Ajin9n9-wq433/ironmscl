@@ -626,6 +626,7 @@ export default {
   "Your data syncs with your profile. Sign in anywhere and it’s there.": "داده‌های شما با حساب کاربری‌تان همگام‌سازی می‌شود. در هر دستگاهی وارد شوید، اطلاعات شما در دسترس است.",
   "Guest data stays on this device, so export a backup now and then!": "داده‌های مهمان روی همین دستگاه می‌مانند؛ هر از گاهی یک نسخه پشتیبان بگیرید!",
   "free & open source (AGPL v3)": "منبع باز و رایگان (AGPL نسخه 3)",
+  "Based on openGym by Duarte Santos, AGPL-3.0": "Based on openGym by Duarte Santos, AGPL-3.0",
   "Notifications": "اعلان‌ها",
   "Not supported in this browser.": "در این مرورگر پشتیبانی نمی‌شود.",
   "Push notifications": "اعلان‌های پوش",

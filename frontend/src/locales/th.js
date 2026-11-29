@@ -792,6 +792,7 @@ export default {
   'Your data syncs with your profile. Sign in anywhere and it’s there.': 'ข้อมูลของคุณซิงค์กับโปรไฟล์ เข้าสู่ระบบที่ไหนก็เจอข้อมูล',
   'Guest data stays on this device, so export a backup now and then!': 'ข้อมูลผู้เยี่ยมชมอยู่บนเครื่องนี้เท่านั้น อย่าลืมส่งออกข้อมูลสำรองเป็นระยะนะ!',
   'free & open source (AGPL v3)': 'ฟรีและโอเพนซอร์ส (AGPL v3)',
+  'Based on openGym by Duarte Santos, AGPL-3.0': 'Based on openGym by Duarte Santos, AGPL-3.0',
   'Notifications': 'การแจ้งเตือน',
   'Not supported in this browser.': 'เบราว์เซอร์นี้ไม่รองรับ',
   'Push notifications': 'การแจ้งเตือนแบบพุช',

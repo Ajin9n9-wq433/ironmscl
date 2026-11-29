@@ -801,6 +801,7 @@ export default {
   'Your data syncs with your profile. Sign in anywhere and it’s there.': 'Data se synchronizují s tvým profilem. Přihlas se kdekoli a budou tam.',
   'Guest data stays on this device, so export a backup now and then!': 'Data hosta zůstávají jen v tomto zařízení, tak občas vyexportuj zálohu!',
   'free & open source (AGPL v3)': 'zdarma a open source (AGPL v3)',
+  'Based on openGym by Duarte Santos, AGPL-3.0': 'Based on openGym by Duarte Santos, AGPL-3.0',
   'Notifications': 'Oznámení',
   'Not supported in this browser.': 'Tento prohlížeč to nepodporuje.',
   'Push notifications': 'Push oznámení',

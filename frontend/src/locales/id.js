@@ -822,6 +822,7 @@ export default {
   "Your data syncs with your profile. Sign in anywhere and it’s there.": "Datamu disinkronkan dengan profilmu. Masuk dari mana saja dan semua datamu langsung tersedia.",
   "Guest data stays on this device, so export a backup now and then!": "Data tamu tetap ada di perangkat ini, jadi ekspor cadangannya sesekali!",
   "free & open source (AGPL v3)": "gratis & sumber terbuka (AGPL v3)",
+  "Based on openGym by Duarte Santos, AGPL-3.0": "Based on openGym by Duarte Santos, AGPL-3.0",
   "Notifications": "Pemberitahuan",
   "Not supported in this browser.": "Tidak didukung di browser ini.",
   "Push notifications": "Pemberitahuan push",

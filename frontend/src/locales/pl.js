@@ -793,6 +793,7 @@ export default {
   'Your data syncs with your profile. Sign in anywhere and it’s there.': 'Twoje dane synchronizują się z profilem. Zaloguj się gdziekolwiek i wszystko tam jest.',
   'Guest data stays on this device, so export a backup now and then!': 'Dane gościa zostają na tym urządzeniu, więc od czasu do czasu eksportuj kopię!',
   'free & open source (AGPL v3)': 'darmowy i open source (AGPL v3)',
+  'Based on openGym by Duarte Santos, AGPL-3.0': 'Based on openGym by Duarte Santos, AGPL-3.0',
   'Notifications': 'Powiadomienia',
   'Not supported in this browser.': 'Nieobsługiwane w tej przeglądarce.',
   'Push notifications': 'Powiadomienia push',

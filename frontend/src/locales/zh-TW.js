@@ -788,6 +788,7 @@ export default {
   'Your data syncs with your profile. Sign in anywhere and it’s there.': '你的資料會隨個人檔案同步。在任何地方登入，資料都在。',
   'Guest data stays on this device, so export a backup now and then!': '訪客資料只存在本裝置上，記得不時匯出備份！',
   'free & open source (AGPL v3)': '免費且開源 (AGPL v3)',
+  'Based on openGym by Duarte Santos, AGPL-3.0': 'Based on openGym by Duarte Santos, AGPL-3.0',
   'Notifications': '通知設定',
   'Not supported in this browser.': '此瀏覽器不支援此功能。',
   'Push notifications': '推播通知',

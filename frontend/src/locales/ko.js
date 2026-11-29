@@ -793,6 +793,7 @@ export default {
   'Your data syncs with your profile. Sign in anywhere and it’s there.': '데이터가 프로필과 동기화돼요. 어디서 로그인해도 그대로 있어요.',
   'Guest data stays on this device, so export a backup now and then!': '게스트 데이터는 이 기기에만 있으니 가끔 백업을 내보내세요!',
   'free & open source (AGPL v3)': '무료 오픈소스 (AGPL v3)',
+  'Based on openGym by Duarte Santos, AGPL-3.0': 'Based on openGym by Duarte Santos, AGPL-3.0',
   'Notifications': '알림',
   'Not supported in this browser.': '이 브라우저에서는 지원되지 않아요.',
   'Push notifications': '푸시 알림',

@@ -808,6 +808,7 @@ export default {
   'Your data syncs with your profile. Sign in anywhere and it’s there.': 'Din data synkas med din profil. Logga in var som helst så finns den där.',
   'Guest data stays on this device, so export a backup now and then!': 'Gästdata finns bara på den här enheten, så exportera en backup ibland!',
   'free & open source (AGPL v3)': 'fri och öppen källkod (AGPL v3)',
+  'Based on openGym by Duarte Santos, AGPL-3.0': 'Based on openGym by Duarte Santos, AGPL-3.0',
   'Notifications': 'Notiser',
   'Not supported in this browser.': 'Stöds inte i den här webbläsaren.',
   'Push notifications': 'Pushnotiser',
