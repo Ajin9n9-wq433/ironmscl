@@ -5920,4 +5920,13 @@ export default {
   "shorter": "etwas kürzer",
   // Chantier 1: weekly volume as a percent of the target
   "{0}% of target": "{0}% of target",
+  // Chantier 2: advice under Next time on the finish summary
+  "Progress has stalled. The lighter week you planned is a good place to recover.": "Progress has stalled. The lighter week you planned is a good place to recover.",
+  "Progress has stalled over three sessions. Consider a lighter week.": "Progress has stalled over three sessions. Consider a lighter week.",
+  "Move up to {0} and drop back to {1} reps.": "Move up to {0} and drop back to {1} reps.",
+  "Start will open at {0}.": "Start will open at {0}.",
+  "Aim for {0} reps next time.": "Aim for {0} reps next time.",
+  "Start will open lighter, at {0}.": "Start will open lighter, at {0}.",
+  "Keep the same weight and aim for 1 more rep.": "Keep the same weight and aim for 1 more rep.",
+  "Keep the same weight and aim for {0} more reps.": "Keep the same weight and aim for {0} more reps.",
 }

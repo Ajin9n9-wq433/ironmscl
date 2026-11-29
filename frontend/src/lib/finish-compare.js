@@ -7,7 +7,7 @@ import { buildPlannedEntry } from './session-start.js'
 import { workoutAt, modeOf } from './history.js'
 import { setBandsOf } from './bands.js'
 
-const workSets = entry => (Array.isArray(entry?.sets) ? entry.sets : [])
+export const workSets = entry => (Array.isArray(entry?.sets) ? entry.sets : [])
   .filter(s => s && s.done && !isWarmupRow(s) && Number(s.r) > 0)
   // `f`: taken to failure, so the summary can mark it; written only when true.
   // `bands`: the colours of a band set, so "Today" says "12 × Red" as History does (QA 1.4.5).

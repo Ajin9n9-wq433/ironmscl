@@ -5900,4 +5900,13 @@ export default {
   "shorter": "un peu plus court",
   // Chantier 1: weekly volume as a percent of the target
   "{0}% of target": "{0} % de l’objectif",
+  // Chantier 2: advice under Next time on the finish summary
+  "Progress has stalled. The lighter week you planned is a good place to recover.": "Tu stagnes. La semaine allégée que tu as prévue est le bon moment pour récupérer.",
+  "Progress has stalled over three sessions. Consider a lighter week.": "Tu stagnes depuis trois séances. Pense à une semaine allégée.",
+  "Move up to {0} and drop back to {1} reps.": "Passe à {0} et redescends vers {1} reps.",
+  "Start will open at {0}.": "La prochaine séance démarrera à {0}.",
+  "Aim for {0} reps next time.": "Vise {0} reps la prochaine fois.",
+  "Start will open lighter, at {0}.": "La prochaine séance démarrera plus léger, à {0}.",
+  "Keep the same weight and aim for 1 more rep.": "Garde le même poids et vise 1 rep de plus.",
+  "Keep the same weight and aim for {0} more reps.": "Garde le même poids et vise {0} reps de plus.",
 }
