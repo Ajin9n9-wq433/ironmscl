@@ -1,0 +1,172 @@
+# Builds an unsigned IronMSCL .ipa for SideStore / AltStore, on a free GitHub Mac runner, and
+# publishes it with a SideStore source (apps.json) in one fixed release. SideStore signs it on the
+# phone with your own free Apple ID, so nothing secret is needed here (docs/SIDELOAD.md).
+#
+# What is left out on purpose, because a free Apple ID can only register a few app identifiers:
+# the Apple Watch app, the widgets and Live Activity, and Garmin. None of the ios/ci/add-*.rb
+# scripts run here, so the project built is the phone app alone.
+name: iOS sideload
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/ios-sideload.yml'
+  workflow_dispatch:
+    inputs:
+      include_media:
+        description: 'Put the 180 px exercise pictures and animations inside the .ipa (see NOTICE.md and docs/SIDELOAD.md before enabling: the release is public)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-sideload
+  cancel-in-progress: true
+
+env:
+  APP_NAME: IronMSCL
+  BUNDLE_ID: com.ajin9-wq433.ironmscl
+  TAG: latest-sideload
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      # cap sync runs pod install, which clones some pods from GitHub: a dropped connection
+      # there is not a broken build, so it gets two more tries (same as ios.yml).
+      - name: Phone build (pod install retried)
+        run: for i in 1 2 3; do npm run build:mobile && break; [ "$i" = 3 ] && exit 1; echo "::warning::build:mobile failed, retry $i"; sleep 30; done
+        working-directory: frontend
+      # The exercise media. The repo's 180 px files are copied into the app by build:mobile; they
+      # are licensed separately (NOTICE.md) and this release is public, so they only stay in the
+      # package when the run was started by hand with include_media on.
+      - name: Exercise media
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.include_media) }}
+        run: rm -rf ios/App/App/public/exercise-media
+        working-directory: frontend
+      - name: Archive for devices, unsigned
+        working-directory: frontend/ios/App
+        run: |
+          set -o pipefail
+          mkdir -p build
+          # CFBundleVersion is the run number, so every build is newer than the one before and
+          # SideStore sees the update; the marketing version stays the one in package.json.
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive \
+            | tee build/archive.log | grep -E "error:|BUILD|ARCHIVE" || true
+          test -d build/App.xcarchive/Products/Applications/App.app
+      - name: Assemble the .ipa
+        working-directory: frontend/ios/App/build
+        run: |
+          rm -rf Payload "$APP_NAME.ipa"
+          mkdir Payload
+          cp -R App.xcarchive/Products/Applications/App.app Payload/
+          # No watch app, widgets or other extension: a free Apple ID cannot register them.
+          rm -rf Payload/App.app/PlugIns Payload/App.app/Watch
+          zip -qry "$APP_NAME.ipa" Payload
+          ls -la "$APP_NAME.ipa"
+      - name: Check the .ipa
+        working-directory: frontend/ios/App/build
+        run: |
+          python3 - <<'PY'
+          import os, plistlib, sys, zipfile
+          ipa = os.environ['APP_NAME'] + '.ipa'
+          size = os.path.getsize(ipa)
+          z = zipfile.ZipFile(ipa)
+          names = z.namelist()
+          plist_name = 'Payload/App.app/Info.plist'
+          if plist_name not in names:
+              sys.exit('no Info.plist in ' + ipa)
+          info = plistlib.loads(z.read(plist_name))
+          want = os.environ['BUNDLE_ID']
+          if info.get('CFBundleIdentifier') != want:
+              sys.exit('bundle id is %r, expected %r' % (info.get('CFBundleIdentifier'), want))
+          if info.get('CFBundleDisplayName') != os.environ['APP_NAME']:
+              sys.exit('display name is %r' % info.get('CFBundleDisplayName'))
+          if any('/PlugIns/' in n or '/Watch/' in n for n in names):
+              sys.exit('the .ipa still carries an extension or a watch app')
+          if not 'Payload/App.app/public/index.html' in names:
+              sys.exit('the web app is not inside the .ipa')
+          mb = size / 1048576
+          print('ok: %s %s (%s) %.1f MB' % (info['CFBundleIdentifier'], info['CFBundleShortVersionString'], info['CFBundleVersion'], mb))
+          if not 5 < mb < 1500:
+              sys.exit('unexpected size: %.1f MB' % mb)
+          PY
+      - name: Write the SideStore source
+        working-directory: frontend/ios/App/build
+        env:
+          REPO: ${{ github.repository }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, plistlib, zipfile
+          repo, tag, name = os.environ['REPO'], os.environ['TAG'], os.environ['APP_NAME']
+          ipa = name + '.ipa'
+          info = plistlib.loads(zipfile.ZipFile(ipa).read('Payload/App.app/Info.plist'))
+          base = 'https://github.com/%s/releases/download/%s/' % (repo, tag)
+          date = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+          size = os.path.getsize(ipa)
+          version = info['CFBundleShortVersionString']
+          build = info['CFBundleVersion']
+          desc = 'Build ' + build + ' of ' + name + ', based on openGym by Duarte Santos (AGPL-3.0).'
+          app = {
+            'name': name,
+            'bundleIdentifier': os.environ['BUNDLE_ID'],
+            'developerName': repo.split('/')[0],
+            'subtitle': 'Gym and body-weight tracker',
+            'localizedDescription': 'A gym and body-weight tracker that works offline. Based on openGym by Duarte Santos.',
+            'iconURL': 'https://raw.githubusercontent.com/%s/main/frontend/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512%%402x.png' % repo,
+            'tintColor': 'A3E635',
+            # The flat fields are what older SideStore and AltStore read; "versions" is the
+            # newer shape. Both describe the same build.
+            'version': version,
+            'buildVersion': build,
+            'versionDate': date,
+            'versionDescription': desc,
+            'downloadURL': base + ipa,
+            'size': size,
+            'versions': [{
+              'version': version, 'buildVersion': build, 'date': date,
+              'localizedDescription': desc, 'downloadURL': base + ipa, 'size': size
+            }],
+            'screenshotURLs': []
+          }
+          src = {'name': name + ' (sideload)', 'identifier': os.environ['BUNDLE_ID'] + '.source',
+                 'subtitle': 'Builds of ' + name + ' from GitHub Actions',
+                 'description': 'Unsigned builds for SideStore.', 'iconURL': app['iconURL'],
+                 'website': 'https://github.com/' + repo, 'apps': [app], 'news': []}
+          json.dump(src, open('apps.json', 'w'), indent=2)
+          print(json.dumps(src, indent=2))
+          PY
+      # One fixed release: deleted and made again each build, so the download links never change.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        working-directory: frontend/ios/App/build
+        run: |
+          gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
+          gh release create "$TAG" "$APP_NAME.ipa" apps.json --target "$GITHUB_SHA" --prerelease \
+            --title "Latest sideload build" \
+            --notes "Unsigned $APP_NAME .ipa for SideStore, build ${{ github.run_number }}, commit $GITHUB_SHA. Source to add in SideStore: https://github.com/$GH_REPO/releases/download/$TAG/apps.json (docs/SIDELOAD.md)."
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: ios-sideload-log
+          path: frontend/ios/App/build/archive.log
+          retention-days: 7
