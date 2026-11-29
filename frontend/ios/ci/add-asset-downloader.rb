@@ -7,13 +7,13 @@
 #
 #   ruby frontend/ios/ci/add-asset-downloader.rb
 #
-# App Store Connect needs, before a signed build: the App Group group.com.ajin9-wq433.ironmscl on both
-# bundle ids, the extension's bundle id com.ajin9-wq433.ironmscl.AnimationPacksDownloader, and an App Store
+# App Store Connect needs, before a signed build: the App Group group.com.ajin9n9-wq433.ironmscl on both
+# bundle ids, the extension's bundle id com.ajin9n9-wq433.ironmscl.AnimationPacksDownloader, and an App Store
 # provisioning profile for each (docs/MOBILE.md, "Animation packs").
 require 'xcodeproj'
 
 NAME = 'AnimationPacksDownloader'
-BUNDLE_ID = 'com.ajin9-wq433.ironmscl.AnimationPacksDownloader'
+BUNDLE_ID = 'com.ajin9n9-wq433.ironmscl.AnimationPacksDownloader'
 
 dir = File.expand_path('../App', __dir__)
 proj = Xcodeproj::Project.open(File.join(dir, 'App.xcodeproj'))

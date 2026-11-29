@@ -21,7 +21,7 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>BAAppGroupID</key>
-	<string>group.com.ajin9-wq433.ironmscl</string>
+	<string>group.com.ajin9n9-wq433.ironmscl</string>
 	<key>EXAppExtensionAttributes</key>
 	<dict>
 		<key>EXExtensionPointIdentifier</key>

@@ -18,7 +18,7 @@ import WidgetKit
 
 /// The App Group the app, the widget extension and the asset pack downloader share.
 enum OpenGymGroup {
-    static let id = "group.com.ajin9-wq433.ironmscl"
+    static let id = "group.com.ajin9n9-wq433.ironmscl"
     static var defaults: UserDefaults { UserDefaults(suiteName: id) ?? .standard }
     static var container: URL? { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: id) }
 }
@@ -303,7 +303,7 @@ enum LiveAnswer {
 
 /**
  * Where a tap's time goes (1.4.5). One line per button of the Live Activity, for Console.app:
- * subsystem "com.ajin9-wq433.ironmscl", category "live". Numbers and fixed words only, never a workout's
+ * subsystem "com.ajin9n9-wq433.ironmscl", category "live". Numbers and fixed words only, never a workout's
  * name, an exercise or a weight.
  *
  *   tap log age=41250ms scene=1 pre=3ms update=38ms total=41ms page=-
@@ -318,7 +318,7 @@ enum LiveAnswer {
  * activity for its workout.
  */
 enum LiveLog {
-    static let logger = Logger(subsystem: "com.ajin9-wq433.ironmscl", category: "live")
+    static let logger = Logger(subsystem: "com.ajin9n9-wq433.ironmscl", category: "live")
     private static let lock = NSLock()
     private static var scene = false
 

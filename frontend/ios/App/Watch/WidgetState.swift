@@ -28,7 +28,7 @@ struct WidgetState: Codable, Equatable {
     var unsent: Int?
 
     static let idle = WidgetState(mode: "idle", title: "openGym", detail: "", restEndsAt: nil)
-    static let groupId = "group.com.ajin9-wq433.ironmscl"
+    static let groupId = "group.com.ajin9n9-wq433.ironmscl"
     private static let key = "widgetState"
 
     static func == (a: WidgetState, b: WidgetState) -> Bool {

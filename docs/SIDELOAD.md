@@ -26,7 +26,7 @@ SideStore le signe sur ton iPhone avec ton Apple ID gratuit et le renouvelle tou
 Dans SideStore, onglet **Sources**, bouton **+**, puis colle :
 
 ```
-https://github.com/Ajin9-wq433/<nom-du-depot>/releases/download/latest-sideload/apps.json
+https://github.com/Ajin9n9-wq433/<nom-du-depot>/releases/download/latest-sideload/apps.json
 ```
 
 Remplace `<nom-du-depot>` par le nom du dépôt GitHub. Ensuite, onglet **Parcourir**, IronMSCL,

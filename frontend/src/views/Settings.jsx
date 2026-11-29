@@ -1348,7 +1348,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           which build you are running, or whether an update actually installed. */}
       <div className="dim small sp-version">
         IronMSCL v{__APP_VERSION__} · {t('free & open source (AGPL v3)')}<br />
-        <a href="https://github.com/Ajin9-wq433/ironmscl" target="_blank" rel="noopener"><span>{t('Source code')}</span></a><br />
+        <a href="https://github.com/Ajin9n9-wq433/ironmscl" target="_blank" rel="noopener"><span>{t('Source code')}</span></a><br />
         {t('Based on openGym by Duarte Santos, AGPL-3.0')}: <a href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener"><span>github.com/DuarteSantos8/openGym</span></a><br />
         {/* Attribution the media licence asks for word for word (agreement §8c), so it is not translated.
             The spans keep each link's words above its neighbours' 44 px tap targets (index.css). */}

@@ -29,7 +29,7 @@ concurrency:
 
 env:
   APP_NAME: IronMSCL
-  BUNDLE_ID: com.ajin9-wq433.ironmscl
+  BUNDLE_ID: com.ajin9n9-wq433.ironmscl
   TAG: latest-sideload
 
 jobs:

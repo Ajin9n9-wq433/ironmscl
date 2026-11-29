@@ -5,15 +5,15 @@
 #
 #   ruby frontend/ios/ci/add-watch-app.rb
 #
-# App Store Connect needs, before a signed build: the bundle ids com.ajin9-wq433.ironmscl.watchkitapp
-# (HealthKit, App Group group.com.ajin9-wq433.ironmscl) and com.ajin9-wq433.ironmscl.watchkitapp.widgets (App Group
-# group.com.ajin9-wq433.ironmscl), an App Store provisioning profile for each; the release script
+# App Store Connect needs, before a signed build: the bundle ids com.ajin9n9-wq433.ironmscl.watchkitapp
+# (HealthKit, App Group group.com.ajin9n9-wq433.ironmscl) and com.ajin9n9-wq433.ironmscl.watchkitapp.widgets (App Group
+# group.com.ajin9n9-wq433.ironmscl), an App Store provisioning profile for each; the release script
 # (scripts/ios/finish-ipa.sh) signs the watch app with WATCH_PROFILE and its widget extension with
 # WATCH_WIDGET_PROFILE.
 require 'xcodeproj'
 
 NAME = 'OpenGymWatch'
-BUNDLE_ID = 'com.ajin9-wq433.ironmscl.watchkitapp'
+BUNDLE_ID = 'com.ajin9n9-wq433.ironmscl.watchkitapp'
 DIR = 'Watch'
 
 dir = File.expand_path('../App', __dir__)
@@ -77,7 +77,7 @@ file.settings = { 'ATTRIBUTES' => ['RemoveHeadersOnCopy'] }
 
 # The complications and the Smart Stack widget (ios/App/WatchWidgets), a WidgetKit extension in the
 # watch app (OpenGymWatch.app/PlugIns), reading the state the app writes (Watch/WidgetState.swift,
-# compiled into both) through the App Group group.com.ajin9-wq433.ironmscl.
+# compiled into both) through the App Group group.com.ajin9n9-wq433.ironmscl.
 WIDGET = 'OpenGymWatchWidgets'
 WIDGET_DIR = 'WatchWidgets'
 widget = proj.new_target(:app_extension, WIDGET, :watchos, '10.0')

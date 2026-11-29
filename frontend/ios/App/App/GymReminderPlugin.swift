@@ -220,7 +220,7 @@ final class GymReminderCenter: NSObject, CLLocationManagerDelegate {
 
     private static func serverQuery() -> [String: Any] {
         return [kSecClass as String: kSecClassGenericPassword,
-                kSecAttrService as String: Bundle.main.bundleIdentifier ?? "com.ajin9-wq433.ironmscl",
+                kSecAttrService as String: Bundle.main.bundleIdentifier ?? "com.ajin9n9-wq433.ironmscl",
                 kSecAttrAccount as String: "gym-reminder-server"]
     }
 
