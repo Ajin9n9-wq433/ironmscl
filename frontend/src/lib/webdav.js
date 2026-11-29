@@ -142,12 +142,12 @@ export class DavError extends Error {
 export function errorText(e) {
   switch (e?.code) {
     case 'auth': return 'The server did not take that name and password. An app password usually works best.'
-    case 'missing': return 'That folder is not there, and openGym could not make it. Make it on the server first.'
+    case 'missing': return 'That folder is not there, and IronMSCL could not make it. Make it on the server first.'
     case 'forbidden': return 'The server says this account may not write there.'
     case 'full': return 'The server is out of space for this account.'
     case 'network': return 'Could not reach the server. In a browser it also has to allow this site (CORS), see the guide.'
     case 'no-password': return 'Type the password again: this device does not have it.'
-    case 'not-backup': return 'That file is not an openGym backup.'
+    case 'not-backup': return 'That file is not an IronMSCL backup.'
     case 'empty': return 'Nothing to back up yet: log a workout first.'
     case 'foreign': return 'This backup belongs to another account'
     default: return 'The server answered with an error.'
@@ -216,7 +216,7 @@ export async function backupTo(client, S, { now = Date.now() } = {}) {
   const name = backupName(new Date(now))
   await client.put(name, text)
   const { list, drop } = nextIndex(await client.index(), { name, at: now, size: text.length, workouts: countOf(S) })
-  await client.put(INDEX_NAME, JSON.stringify({ v: 1, app: 'openGym', backups: list }, null, 1))
+  await client.put(INDEX_NAME, JSON.stringify({ v: 1, app: 'IronMSCL', backups: list }, null, 1))
   for (const old of drop) { try { await client.del(old) } catch { /* next time */ } }
   return { name, size: text.length, at: now }
 }

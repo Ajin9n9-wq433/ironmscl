@@ -45,7 +45,7 @@ describe('VoiceIntents.swift and its strings', () => {
 })
 
 describe('Settings → Siri & Shortcuts', () => {
-  const rows = { '“Start my workout in openGym”': 'Start my workout in {app}', '“Log my weight in openGym”': 'Log my weight in {app}', '“What’s my workout today in openGym”': "What's my workout today in {app}", '“How’s my streak in openGym”': "How's my streak in {app}" }
+  const rows = { '“Start my workout in IronMSCL”': 'Start my workout in {app}', '“Log my weight in IronMSCL”': 'Log my weight in {app}', '“What’s my workout today in IronMSCL”': "What's my workout today in {app}", '“How’s my streak in IronMSCL”': "How's my streak in {app}" }
   const bare = s => s.replace(/^[“„«「”]\s?|\s?[”“»」]$/g, '')
 
   // Loads every locale pack: a few seconds on a busy machine, so its own time limit (as the
@@ -55,7 +55,7 @@ describe('Settings → Siri & Shortcuts', () => {
       const loc = PAGE_LOCALE[lang] || lang
       const { default: pack } = await import(`../locales/${loc}.js`)
       for (const [key, phrase] of Object.entries(rows)) {
-        expect(bare(pack[key]), `${loc} ${key}`).toBe(PHRASES[phrase][lang].replace('{app}', 'openGym'))
+        expect(bare(pack[key]), `${loc} ${key}`).toBe(PHRASES[phrase][lang].replace('{app}', 'IronMSCL'))
       }
     }
   }, 30000)
