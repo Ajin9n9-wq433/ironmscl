@@ -5930,4 +5930,17 @@ export default {
   "Hip thrust": "Hip thrust",
   "Standing calf raise": "Standing calf raise",
   "Cable crunch": "Cable crunch",
+  // Chantier 4: balance between opposing muscles
+  "Balance": "Balance",
+  "Chest vs back": "Chest vs back",
+  "Quadriceps vs hamstrings": "Quadriceps vs hamstrings",
+  "Biceps vs triceps": "Biceps vs triceps",
+  "Front vs rear delts": "Front vs rear delts",
+  "Left vs right": "Left vs right",
+  "Left side": "Left side",
+  "Right side": "Right side",
+  "Quadriceps": "Quadriceps",
+  "Not enough data yet.": "Not enough data yet.",
+  "{0} has the most room to grow.": "{0} has the most room to grow.",
+  "Compared on your best lifts of the last 90 days. “Balanced” is a wide zone: perfect symmetry is not always the goal, and it depends on your sport and your plan.": "Compared on your best lifts of the last 90 days. “Balanced” is a wide zone: perfect symmetry is not always the goal, and it depends on your sport and your plan.",
 }

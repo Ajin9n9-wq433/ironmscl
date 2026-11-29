@@ -37,6 +37,7 @@ import { loadOfWeeklyPlan, loadOfWorkouts, muscleBalanceWindow, rankOf, MUSCLES,
 import { fatigueOf, strengthOf, STRENGTH_FLOOR, LB_TO_KG } from '../lib/recovery.js'
 import { strengthExerciseRowsForMuscle } from '../lib/strength-exercises.js'
 import { cnsFatigueOf } from '../lib/cns-fatigue.js'
+import { balanceOf } from '../lib/muscle-balance.js'
 import { muscleStrengthKg, REFERENCE_LIFT, toUnit } from '../lib/muscle-strength.js'
 import { fatigueStateOf, fatigueRecoveryMs, fmtRecoveryIn, recoveryEtas, fmtRecoveryShort, fmtReadyAt } from '../lib/recovery-view.js'
 import { e1rmSeries, best1RM, formulaOf } from '../lib/onerm.js'
@@ -223,6 +224,7 @@ function MusclesCard({ S, planFocus = false }) {
   const fatigue = useMemo(() => fatigueOf(workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now) }), [workouts, now, bodyweightKg, S.unit, S.activities, S.activityRecovery]) // eslint-disable-line react-hooks/exhaustive-deps
   const cns = useMemo(() => cnsFatigueOf(workouts, now, { bodyweightKg, unit: S.unit }), [workouts, now, bodyweightKg, S.unit])
   const kgEq = useMemo(() => muscleStrengthKg(S, now, { bodyweightKg }), [S.workouts, S.unit, now, bodyweightKg]) // eslint-disable-line react-hooks/exhaustive-deps
+  const balance = useMemo(() => (view === 'balance' ? balanceOf(S, now, { bodyweightKg }) : null), [view, S.workouts, S.unit, now, bodyweightKg]) // eslint-disable-line react-hooks/exhaustive-deps
   const strength = useMemo(() => strengthOf(workouts, now, { bodyweightKg, unit: S.unit }), [workouts, now, bodyweightKg, S.unit])
   const muscleExercises = useMemo(() => (sel ? strengthExerciseRowsForMuscle(S, now, sel) : []), [S, now, sel, lang])
   const lastTrained = useMemo(() => latestMuscleTraining(workouts), [workouts])
@@ -298,7 +300,7 @@ function MusclesCard({ S, planFocus = false }) {
   return <div className="card muscles-card" id="weekly-volume" data-tour="stats-body" data-muscles>
     <h2>{t('Muscles')}</h2>
     <Segmented className="seg-range" of={t('Muscles')} value={view} onChange={v => { setView(v); setMore(false) }}
-      options={[{ value: 'sets', label: t('Sets') }, { value: 'fatigue', label: t('Fatigue') }, { value: 'strength', label: t('Strength') }]} />
+      options={[{ value: 'sets', label: t('Sets') }, { value: 'fatigue', label: t('Fatigue') }, { value: 'strength', label: t('Strength') }, { value: 'balance', label: t('Balance') }]} />
     {view === 'sets' ? <div data-weekly-volume-comparison data-mode={mode} data-week={weekly && !planned ? selectedWeek : undefined}>
       {/* One line of controls: what to count, and over which stretch. */}
       <div className="mus-ctl">
@@ -380,7 +382,27 @@ function MusclesCard({ S, planFocus = false }) {
         {cns.toReadyMs != null && <div className="small dim" style={{ marginTop: 6 }}>{t('Ready {0}', fmtRecoveryIn(cns.toReadyMs))} ({fmtReadyAt(now + cns.toReadyMs, now)})</div>}
         <div className="small dim" style={{ marginTop: 4 }}>{t('Heavy sets close to failure on big lifts weigh on it for two or three days.')}</div>
       </div>
-    </> : <>
+    </> : view === 'balance' && balance ? <div data-balance>
+      {/* Opposing muscles and left against right (lib/muscle-balance.js): a wide "balanced" zone and
+          a neutral line, because perfect symmetry is not always the goal. */}
+      <div className="list">
+        {balance.pairs.map(p => <div key={p.id} className="item" data-balance-pair={p.id} data-status={p.status} style={{ display: 'block' }}>
+          <div className="row between"><b>{t(p.title)}</b>
+            <span className="small dim">{p.ratio != null ? fmtNum(Math.round(p.ratio * 100) / 100) : '–'}</span></div>
+          <div className="small dim">{p.status === 'nodata' ? t('Not enough data yet.')
+            : p.status === 'balanced' ? t('Balanced')
+              : t('{0} has the most room to grow.', t(p.behind))}</div>
+        </div>)}
+        <div className="item" data-balance-pair="sides" data-status={balance.sides.status} style={{ display: 'block' }}>
+          <div className="row between"><b>{t('Left vs right')}</b>
+            <span className="small dim">{balance.sides.ratio != null ? fmtNum(Math.round(balance.sides.ratio * 100) / 100) : '–'}</span></div>
+          <div className="small dim">{balance.sides.status === 'nodata' ? t('Not enough data yet.')
+            : balance.sides.status === 'balanced' ? t('Balanced')
+              : t('{0} has the most room to grow.', balance.sides.weaker === 'L' ? t('Left side') : t('Right side'))}</div>
+        </div>
+      </div>
+      <div className="muted small" style={{ marginTop: 10 }}>{t('Compared on your best lifts of the last 90 days. “Balanced” is a wide zone: perfect symmetry is not always the goal, and it depends on your sport and your plan.')}</div>
+    </div> : <>
       <BodyMap className="tappable hm-strength" load={strength} thresholds={STRENGTH_LEVELS} body={S.body} selected={sel} onMuscle={toggleSel} />
       <StrengthLegend />
       <div className="muted small" style={{ marginTop: 10 }}>{t('Strength shows retained muscle strength. Train again to reset it.')}</div>

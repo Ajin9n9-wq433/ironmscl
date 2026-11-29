@@ -5927,4 +5927,17 @@ export default {
   "Hip thrust": "Hip thrust",
   "Standing calf raise": "Mollets debout",
   "Cable crunch": "Crunch à la poulie",
+  // Chantier 4: balance between opposing muscles
+  "Balance": "Équilibre",
+  "Chest vs back": "Pectoraux / dos",
+  "Quadriceps vs hamstrings": "Quadriceps / ischios",
+  "Biceps vs triceps": "Biceps / triceps",
+  "Front vs rear delts": "Épaules avant / arrière",
+  "Left vs right": "Gauche / droite",
+  "Left side": "Le côté gauche",
+  "Right side": "Le côté droit",
+  "Not enough data yet.": "Pas assez de données.",
+  "{0} has the most room to grow.": "{0} a le plus de marge de progression.",
+  "Compared on your best lifts of the last 90 days. “Balanced” is a wide zone: perfect symmetry is not always the goal, and it depends on your sport and your plan.": "Comparé sur tes meilleures charges des 90 derniers jours. « Équilibré » est une zone large : la symétrie parfaite n’est pas toujours le but, ça dépend de ton sport et de ton plan.",
+  "Quadriceps": "Quadriceps",
 }

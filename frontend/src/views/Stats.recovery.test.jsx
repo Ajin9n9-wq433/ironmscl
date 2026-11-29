@@ -290,6 +290,16 @@ describe('Stats muscle recovery view runtime', () => {
     expect(lastMap().load.chest).toBe(6)
   })
 
+  it('has a Balance view: four opposing pairs and left against right, said neutrally', async () => {
+    await mountStats()
+    await click(viewButton('Balance'))
+    const card = muscleCard()
+    expect(card.querySelector('[data-balance]')).toBeTruthy()
+    const ids = [...card.querySelectorAll('[data-balance-pair]')].map(el => el.dataset.balancePair)
+    expect(ids).toEqual(['push-pull', 'quads-hams', 'arms', 'delts', 'sides'])
+    expect(card.textContent).toContain('perfect symmetry is not always the goal')
+  })
+
   it('shows the selected muscle fatigue as a labelled zone bar with a value marker', async () => {
     await mountStats()
     await click(viewButton('Fatigue'))
