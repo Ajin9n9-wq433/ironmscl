@@ -306,10 +306,15 @@ describe('Stats muscle recovery view runtime', () => {
     expect(card.querySelector('.knob').getAttribute('style')).toContain(`${pct}%`)
     // The value rides above the marker; the scale runs 0–100 with each zone named.
     expect(card.querySelector('.fval').textContent).toBe(`${pct}%`)
-    const ends = [...card.querySelectorAll('.fends span')].map(el => el.textContent)
+    const ends = [...card.querySelector('.fdetail').querySelectorAll('.fends span')].map(el => el.textContent)
     expect(ends).toEqual(['0%', '100%'])
-    const zones = [...card.querySelectorAll('.fzones .z')].map(el => el.textContent)
+    const zones = [...card.querySelector('.fdetail').querySelectorAll('.fzones .z')].map(el => el.textContent)
     expect(zones).toEqual(['Ready', 'Recovering', 'Fatigued'])
+    // The nervous system has its own gauge under the muscle's, with the same bands.
+    const cns = card.querySelector('[data-cns]')
+    expect(cns).toBeTruthy()
+    expect(cns.textContent).toContain('Nervous system')
+    expect(cns.querySelector('.fbar').getAttribute('aria-label')).toMatch(/^Fatigue: \d+% · (Ready|Recovering|Fatigued)$/)
     expect(card.textContent).toContain('Recovering in')
     expect(card.textContent).toContain('Ready in')
   })

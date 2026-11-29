@@ -33,9 +33,13 @@ export const FATIGUE_RECOVERING_BELOW = 0.5
  * @returns {{toRecoveringMs: number|null, toReadyMs: number|null}} Null where already below the band.
  */
 export function fatigueRecoveryMs(value, slug) {
+  return recoveryMsFor(value, fatigueHalfLifeOf(slug))
+}
+
+/** The same closed form for any half-life in ms (the nervous system's, see lib/cns-fatigue.js). */
+export function recoveryMsFor(value, halfLife) {
   const v = Number(value)
   if (!Number.isFinite(v) || v <= FATIGUE_READY_BELOW) return { toRecoveringMs: null, toReadyMs: null }
-  const halfLife = fatigueHalfLifeOf(slug)
   if (!(halfLife > 0)) return { toRecoveringMs: null, toReadyMs: null }
   const v0 = -Math.log(1 - Math.min(v, 1 - 1e-9))
   const msFor = target => {

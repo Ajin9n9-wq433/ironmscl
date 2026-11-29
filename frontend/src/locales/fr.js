@@ -5909,4 +5909,7 @@ export default {
   "Start will open lighter, at {0}.": "La prochaine séance démarrera plus léger, à {0}.",
   "Keep the same weight and aim for 1 more rep.": "Garde le même poids et vise 1 rep de plus.",
   "Keep the same weight and aim for {0} more reps.": "Garde le même poids et vise {0} reps de plus.",
+  // Chantier 3: nervous system gauge
+  "Nervous system": "Système nerveux",
+  "Heavy sets close to failure on big lifts weigh on it for two or three days.": "Les séries lourdes proches de l’échec sur les gros mouvements pèsent dessus pendant deux ou trois jours.",
 }

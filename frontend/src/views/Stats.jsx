@@ -36,6 +36,7 @@ import BodyMap, { BodyMapLegend } from '../components/BodyMap.jsx'
 import { loadOfWeeklyPlan, loadOfWorkouts, muscleBalanceWindow, rankOf, MUSCLES, MUSCLE_NAME, musclesOf } from '../lib/muscles.js'
 import { fatigueOf, strengthOf, STRENGTH_FLOOR, LB_TO_KG } from '../lib/recovery.js'
 import { strengthExerciseRowsForMuscle } from '../lib/strength-exercises.js'
+import { cnsFatigueOf } from '../lib/cns-fatigue.js'
 import { fatigueStateOf, fatigueRecoveryMs, fmtRecoveryIn, recoveryEtas, fmtRecoveryShort, fmtReadyAt } from '../lib/recovery-view.js'
 import { e1rmSeries, best1RM, formulaOf } from '../lib/onerm.js'
 import { currentDbLoad, workoutAs } from '../lib/dumbbells.js'
@@ -219,6 +220,7 @@ function MusclesCard({ S, planFocus = false }) {
   const bodyweightKg = useMemo(() => profileBodyweightKg(S), [S.bodyweight, S.unit])
   // Runs and matches (lib/activities.js) load the muscles they use, next to the workouts.
   const fatigue = useMemo(() => fatigueOf(workouts, now, { bodyweightKg, unit: S.unit, activities: activityStimuli(S, now) }), [workouts, now, bodyweightKg, S.unit, S.activities, S.activityRecovery]) // eslint-disable-line react-hooks/exhaustive-deps
+  const cns = useMemo(() => cnsFatigueOf(workouts, now, { bodyweightKg, unit: S.unit }), [workouts, now, bodyweightKg, S.unit])
   const strength = useMemo(() => strengthOf(workouts, now, { bodyweightKg, unit: S.unit }), [workouts, now, bodyweightKg, S.unit])
   const muscleExercises = useMemo(() => (sel ? strengthExerciseRowsForMuscle(S, now, sel) : []), [S, now, sel, lang])
   const lastTrained = useMemo(() => latestMuscleTraining(workouts), [workouts])
@@ -368,6 +370,14 @@ function MusclesCard({ S, planFocus = false }) {
         {selRecovery.toRecoveringMs != null && <div className="small dim" style={{ marginTop: 6 }}>{t('Recovering {0}', fmtRecoveryIn(selRecovery.toRecoveringMs))}</div>}
         {selRecovery.toReadyMs != null && <div className="small dim">{t('Ready {0}', fmtRecoveryIn(selRecovery.toReadyMs))} ({fmtReadyAt(now + selRecovery.toReadyMs, now)})</div>}
       </div>}
+      {/* The nervous system (lib/cns-fatigue.js): heavy, near-failure work on big lifts, on its own
+          slower clock. Its own gauge, the same bands as the muscles. */}
+      <div className="cns" data-cns data-cns-state={cns.state} style={{ marginTop: 14 }}>
+        <div className="fname"><b>{t('Nervous system')}</b> <span className="small dim">· {fatigueLabel(cns.value)}</span></div>
+        <FatigueBar value={cns.value} />
+        {cns.toReadyMs != null && <div className="small dim" style={{ marginTop: 6 }}>{t('Ready {0}', fmtRecoveryIn(cns.toReadyMs))} ({fmtReadyAt(now + cns.toReadyMs, now)})</div>}
+        <div className="small dim" style={{ marginTop: 4 }}>{t('Heavy sets close to failure on big lifts weigh on it for two or three days.')}</div>
+      </div>
     </> : <>
       <BodyMap className="tappable hm-strength" load={strength} thresholds={STRENGTH_LEVELS} body={S.body} selected={sel} onMuscle={toggleSel} />
       <StrengthLegend />

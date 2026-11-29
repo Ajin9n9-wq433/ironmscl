@@ -369,6 +369,11 @@ export function anchorsByWorkout(workouts, opts = {}) {
   return out
 }
 
+/** One set's load in kg, body mass included for bodyweight work: what fatigue and anchors read. */
+export function setLoadKg(entry, set, workout, opts = {}) {
+  return loadKgFor(exerciseFor(entry), entry, set, workout, opts, set)
+}
+
 /**
  * One set's RIR with its provenance: logged effort first, Epley-inverse estimate
  * against the workout's anchors second, null when intensity is unknowable. The same

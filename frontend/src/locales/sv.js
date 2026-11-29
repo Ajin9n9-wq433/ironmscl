@@ -5956,4 +5956,7 @@ export default {
   "Start will open lighter, at {0}.": "Start will open lighter, at {0}.",
   "Keep the same weight and aim for 1 more rep.": "Keep the same weight and aim for 1 more rep.",
   "Keep the same weight and aim for {0} more reps.": "Keep the same weight and aim for {0} more reps.",
+  // Chantier 3: nervous system gauge
+  "Nervous system": "Nervous system",
+  "Heavy sets close to failure on big lifts weigh on it for two or three days.": "Heavy sets close to failure on big lifts weigh on it for two or three days.",
 }
